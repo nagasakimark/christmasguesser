@@ -1,0 +1,152 @@
+:root {
+  --green: #0b3d2e;
+  --green-2: #14634a;
+  --red: #c0392b;
+  --gold: #f6c945;
+  --snow: #fffdf8;
+  --ink: #2b1a14;
+  font-family: ui-rounded, 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; background: var(--green); }
+button { font: inherit; cursor: pointer; }
+code { background: rgba(0,0,0,.08); padding: 1px 6px; border-radius: 6px; }
+
+.screen { position: fixed; inset: 0; overflow: hidden; }
+
+/* ---------- snow ---------- */
+.snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.snow span {
+  position: absolute; top: -30px; color: #fff; opacity: .85;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translate(var(--drift), 110vh) rotate(360deg); }
+}
+
+/* ---------- start / final ---------- */
+.start, .final {
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(246,201,69,.25), transparent 40%),
+    linear-gradient(160deg, var(--green-2), var(--green) 70%);
+}
+.start-card {
+  position: relative; z-index: 1;
+  width: min(620px, 92vw); max-height: 96vh; overflow: auto;
+  background: var(--snow); border: 6px solid var(--red); border-radius: 28px;
+  padding: 14px 28px 20px; text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+.title-tree { font-size: 44px; line-height: 1; }
+.start-card h1 { margin: 2px 0 6px; font-size: 38px; color: var(--red); }
+.final-card h1 { font-size: 52px; margin-top: 6px; }
+.final-card h1 small { font-size: 22px; color: #8a7a70; }
+.how { margin: 4px 0; font-size: 18px; line-height: 1.4; }
+.how.ja { color: #5a4a40; font-size: 17px; }
+.empty { background: #fff0d6; border-radius: 12px; padding: 10px; }
+.rounds-pick { display: flex; gap: 10px; justify-content: center; margin: 12px 0 10px; }
+.chip {
+  border: 3px solid var(--green-2); background: #fff; color: var(--green-2);
+  border-radius: 999px; padding: 6px 16px; font-weight: 700;
+}
+.chip.on { background: var(--green-2); color: #fff; }
+.big-btn {
+  border: 0; border-radius: 999px; padding: 12px 34px; font-size: 22px; font-weight: 800;
+  color: #fff; background: var(--red); box-shadow: 0 5px 0 #8e2a20;
+}
+.big-btn:hover { filter: brightness(1.08); }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #8e2a20; }
+.best { margin: 10px 0 0; font-weight: 700; color: var(--green-2); }
+.best.new { font-size: 20px; color: var(--red); }
+.recap { list-style: none; margin: 10px 0 14px; padding: 0; text-align: left; max-height: 30vh; overflow: auto; }
+.recap li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 8px; border-bottom: 1px dashed #d8cbbd; }
+
+/* ---------- full screen button ---------- */
+.fs-btn { position: absolute; top: 10px; right: 10px; z-index: 5; }
+.hud-right .fs-btn { position: static; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 12px; border: 0; font-size: 20px;
+  background: rgba(255,253,248,.92); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.icon-btn:hover { background: #fff; }
+
+/* ---------- play ---------- */
+.play { background: #0c1a14; }
+.clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0c1a14; }
+.video-error {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #fff; font-size: 26px; background: rgba(0,0,0,.6);
+}
+.hud { position: absolute; top: 10px; z-index: 5; display: flex; gap: 8px; align-items: center; }
+.hud-left { left: 10px; }
+.hud-right { right: 10px; }
+.pill {
+  background: var(--red); color: #fff; font-weight: 800; font-size: 18px;
+  border: 3px solid var(--snow); border-radius: 999px; padding: 4px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+.hud-right .pill { background: var(--green-2); }
+.clip-controls { position: absolute; left: 10px; bottom: 10px; z-index: 5; display: flex; gap: 8px; }
+
+.minimap {
+  position: absolute; right: 12px; bottom: 12px; z-index: 6;
+  width: 270px; display: flex; flex-direction: column; gap: 8px;
+  transition: width .2s ease;
+}
+.minimap-map {
+  position: relative; height: 170px; border-radius: 16px; overflow: hidden;
+  border: 4px solid var(--snow); box-shadow: 0 4px 16px rgba(0,0,0,.5);
+  transition: height .2s ease; opacity: .92;
+}
+.minimap.expanded { width: min(62vw, 820px); }
+.minimap.expanded .minimap-map { height: min(60vh, 460px); opacity: 1; }
+.pin-toggle { position: absolute; top: 6px; right: 6px; z-index: 1000; width: 34px; height: 34px; font-size: 18px; }
+.guess-btn {
+  border: 0; border-radius: 999px; padding: 10px; font-size: 19px; font-weight: 800;
+  color: #fff; background: var(--red); box-shadow: 0 4px 0 #8e2a20;
+}
+.guess-btn:disabled { background: #6f7f77; box-shadow: 0 4px 0 #4b5852; cursor: default; }
+
+/* ---------- map + pins ---------- */
+.map { position: absolute; inset: 0; background: #aad3df; cursor: crosshair; }
+.map.leaflet-container { font: inherit; }
+.pin { background: none; border: 0; }
+.pin span { display: block; font-size: 32px; line-height: 40px; text-align: center; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+
+/* ---------- result ---------- */
+.result { background: #aad3df; }
+.result-card {
+  position: absolute; z-index: 1000; left: 50%; bottom: 14px; transform: translateX(-50%);
+  width: min(720px, 94vw); background: var(--snow); border: 5px solid var(--red); border-radius: 22px;
+  padding: 10px 20px 14px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.4);
+}
+.result-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; }
+.result-top h2 { margin: 0; font-size: 24px; color: var(--green-2); }
+.country { font-size: 17px; color: #6a5a50; }
+.result-score { text-align: right; flex: none; }
+.points { font-size: 36px; font-weight: 900; color: var(--red); line-height: 1.1; }
+.km { font-size: 16px; font-weight: 700; }
+.fact { margin: 8px 0 12px; font-size: 18px; line-height: 1.4; }
+
+/* ---------- setup ---------- */
+.setup { background: var(--snow); padding: 20px 30px; overflow: auto; position: static; height: 100%; }
+.setup table { border-collapse: collapse; }
+.setup td { padding: 3px 14px 3px 0; }
+.setup tr.ok { font-weight: 700; color: var(--green-2); }
+
+/* short screens (school Chromebooks are about 598px tall) */
+@media (max-height: 640px) {
+  .title-tree { font-size: 34px; }
+  .start-card h1 { font-size: 32px; margin-bottom: 2px; }
+  .start-card { padding: 8px 24px 14px; }
+  .how { font-size: 16px; margin: 2px 0; }
+  .how.ja { font-size: 15px; }
+  .final-card h1 { font-size: 40px; }
+  .minimap-map { height: 140px; }
+  .minimap.expanded .minimap-map { height: min(56vh, 460px); }
+  .result-top h2 { font-size: 21px; }
+  .points { font-size: 30px; }
+  .fact { font-size: 16px; margin: 4px 0 8px; }
+}
